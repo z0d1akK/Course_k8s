@@ -1,0 +1,9 @@
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+
+**/secrets/*.yaml
+!**/secrets/*-example.yaml
