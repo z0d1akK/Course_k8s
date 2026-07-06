@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-config
+  namespace: application
+
+  labels:
+    app.kubernetes.io/name: user-service
+    app.kubernetes.io/component: config
+    app.kubernetes.io/part-of: microservices-course
+
+data:
+  SERVER_PORT: "8081"
+
+  ACTIVE_PROFILE: "docker"
+
+  POSTGRES_HOST: "postgres"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "user_service_db"
+
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6380"
+
+  CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:8080,http://localhost:8083,http://localhost:8084"
