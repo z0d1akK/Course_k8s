@@ -30,6 +30,8 @@ spec:
             exec:
               command:
                 - redis-cli
+                - -p
+                - "6380"
                 - ping
 
             periodSeconds: 5
@@ -39,6 +41,8 @@ spec:
             exec:
               command:
                 - redis-cli
+                - -p
+                - "6380"
                 - ping
 
             initialDelaySeconds: 5
@@ -49,6 +53,8 @@ spec:
             exec:
               command:
                 - redis-cli
+                - -p
+                - "6380"
                 - ping
 
             initialDelaySeconds: 15
@@ -58,3 +64,5 @@ spec:
           args:
             - "--appendonly"
             - "no"
+            - "--port"
+            - "6380"

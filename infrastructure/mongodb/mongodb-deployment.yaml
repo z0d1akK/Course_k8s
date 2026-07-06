@@ -24,7 +24,7 @@ spec:
           image: mongodb/mongodb-community-server:8.3.4-ubi9
 
           ports:
-            - containerPort: 27018
+            - containerPort: 27017
 
           startupProbe:
             exec:

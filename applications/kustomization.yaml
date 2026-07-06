@@ -6,4 +6,4 @@ resources:
   - user-service
   - order-service
   - payment-service
-  - api-gateway
+  - gateway-service
