@@ -61,6 +61,12 @@ spec:
                   name: auth-secret
                   key: INTERNAL_API_KEY
 
+            - name: GATEWAY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: auth-secret
+                  key: GATEWAY_API_KEY
+
           startupProbe:
             httpGet:
               path: /actuator/health/liveness

@@ -49,6 +49,12 @@ spec:
                   name: postgres-secret
                   key: POSTGRES_PASSWORD
 
+            - name: GATEWAY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-secret
+                  key: GATEWAY_API_KEY
+
           startupProbe:
             httpGet:
               path: /actuator/health/liveness

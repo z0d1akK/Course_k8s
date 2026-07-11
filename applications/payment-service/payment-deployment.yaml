@@ -49,6 +49,12 @@ spec:
                   name: payment-secret
                   key: MONGO_PASSWORD
 
+            - name: GATEWAY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: payment-secret
+                  key: GATEWAY_API_KEY
+
           startupProbe:
             httpGet:
               path: /actuator/health/liveness
