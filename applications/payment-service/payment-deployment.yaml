@@ -26,8 +26,8 @@ spec:
       containers:
         - name: payment-service
 
-          image: payment-service:1.0
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/z0d1akk/course_payment-service:latest
+          imagePullPolicy: Always
 
           ports:
             - containerPort: 8085
@@ -40,19 +40,19 @@ spec:
             - name: MONGO_USER
               valueFrom:
                 secretKeyRef:
-                  name: payment-secret
-                  key: MONGO_USER
+                  name: mongodb-secret
+                  key: MONGO_INITDB_ROOT_USERNAME
 
             - name: MONGO_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: payment-secret
-                  key: MONGO_PASSWORD
+                  name: mongodb-secret
+                  key: MONGO_INITDB_ROOT_PASSWORD
 
             - name: GATEWAY_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: payment-secret
+                  name: gateway-secret
                   key: GATEWAY_API_KEY
 
           startupProbe:

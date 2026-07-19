@@ -26,8 +26,8 @@ spec:
       containers:
         - name: gateway-service
 
-          image: api-gateway:1.0
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/z0d1akk/course_api-gateway-service:latest
+          imagePullPolicy: Always
 
           ports:
             - containerPort: 8084

@@ -6,4 +6,5 @@ out/
 .idea_modules/
 
 **/secrets/*.yaml
+!**/secrets/kustomization.yaml
 !**/secrets/*-example.yaml

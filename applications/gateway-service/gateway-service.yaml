@@ -19,4 +19,4 @@ spec:
       targetPort: 8084
       name: http
 
-  type: LoadBalancer
+  type: ClusterIP

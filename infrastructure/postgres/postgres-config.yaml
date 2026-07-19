@@ -7,3 +7,4 @@ metadata:
 
 data:
   POSTGRES_DB: "postgres"
+  POSTGRES_PORT: "5438"

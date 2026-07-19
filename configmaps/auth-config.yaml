@@ -15,10 +15,10 @@ data:
   ACTIVE_PROFILE: "docker"
 
   POSTGRES_HOST: "postgres"
-  POSTGRES_PORT: "5432"
+  POSTGRES_PORT: "5438"
   POSTGRES_DB: "auth_service_db"
 
   JWT_ACCESS_EXPIRATION: "900000"
   JWT_REFRESH_EXPIRATION: "604800000"
 
-  CORS_ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:8080,http://localhost:8081,http://localhost:8084"
+  CORS_ALLOWED_ORIGINS: "http://localhost,http://localhost:3000,http://localhost:8080,http://localhost:8081,http://localhost:8084"
