@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: gateway-service
+  namespace: application
+
+  labels:
+    app.kubernetes.io/name: gateway-service
+    app.kubernetes.io/component: service
+    app.kubernetes.io/part-of: microservices-course
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: gateway-service
+
+  template:
+    metadata:
+      labels:
+        app: gateway-service
+
+    spec:
+      containers:
+        - name: gateway-service
+
+          image: ghcr.io/z0d1akk/course_api-gateway-service:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8084
+
+          envFrom:
+            - configMapRef:
+                name: gateway-config
+
+          env:
+            - name: INTERNAL_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-secret
+                  key: INTERNAL_API_KEY
+
+            - name: GATEWAY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gateway-secret
+                  key: GATEWAY_API_KEY
+
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8084
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 30
+            timeoutSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8084
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 5
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8084
+            initialDelaySeconds: 30
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 5
+
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"
